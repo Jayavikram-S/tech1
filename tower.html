@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="nexus-api-base" content="">
+    <meta name="nexus-ws-base" content="">
+    <title>NEXUS — AI Agent Control Tower | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-indigo': '#6366F1',
+                        'brand-sky': '#0EA5E9',
+                        'brand-purple': '#8B5CF6',
+                        'brand-purple-tint': '#F5F3FF',
+                        'on-brand-purple-tint': '#5B21B6',
+                        'sidebar-bg': '#111827',
+                        'sidebar-surface': '#1F2937',
+                        'sidebar-border': '#1F2937',
+                        'sidebar-text': '#F9FAFB',
+                        'sidebar-muted': '#9CA3AF',
+                        'status-success': '#059669',
+                        'on-status-success': '#1C1C1C',
+                        'status-success-tint': '#ECFDF5',
+                        'on-status-success-tint': '#065F46',
+                        'status-warning': '#D97706',
+                        'on-status-warning': '#2A2A2A',
+                        'status-warning-tint': '#FFFBEB',
+                        'on-status-warning-tint': '#92400E',
+                        'status-error': '#DC2626',
+                        'on-status-error': '#FFFFFF',
+                        'status-error-tint': '#FEF2F2',
+                        'on-status-error-tint': '#991B1B',
+                        'light-primary': '#4F46E5',
+                        'light-on-primary': '#FFFFFF',
+                        'light-primary-container': '#EEF2FF',
+                        'light-on-primary-container': '#312E81',
+                        'light-secondary': '#0284C7',
+                        'light-on-secondary': '#131313',
+                        'light-secondary-container': '#E0F2FE',
+                        'light-on-secondary-container': '#075985',
+                        'light-background': '#F5F7FB',
+                        'light-on-background': '#0F172A',
+                        'light-surface': '#FFFFFF',
+                        'light-on-surface': '#0F172A',
+                        'light-surface-container-low': '#F8FAFC',
+                        'light-surface-container': '#F1F5F9',
+                        'light-surface-container-high': '#E2E8F0',
+                        'light-on-surface-variant': '#475569',
+                        'light-outline': '#94A3B8',
+                        'light-outline-variant': '#E2E8F0',
+                        'light-error': '#DC2626',
+                        'light-on-error': '#FFFFFF',
+                        'light-error-container': '#FEF2F2',
+                        'light-on-error-container': '#991B1B',
+                        'dark-primary': '#818CF8',
+                        'dark-on-primary': '#0B1120',
+                        'dark-primary-container': '#1E1B4B',
+                        'dark-on-primary-container': '#E0E7FF',
+                        'dark-secondary': '#38BDF8',
+                        'dark-on-secondary': '#082F49',
+                        'dark-secondary-container': '#0C4A6E',
+                        'dark-on-secondary-container': '#E0F2FE',
+                        'dark-background': '#0B1120',
+                        'dark-on-background': '#F1F5F9',
+                        'dark-surface': '#151F32',
+                        'dark-on-surface': '#F1F5F9',
+                        'dark-surface-container-low': '#0F172A',
+                        'dark-surface-container': '#1E293B',
+                        'dark-surface-container-high': '#283548',
+                        'dark-on-surface-variant': '#94A3B8',
+                        'dark-outline': '#475569',
+                        'dark-outline-variant': '#1E293B',
+                        'dark-error': '#F87171',
+                        'dark-on-error': '#450A0A',
+                        'dark-error-container': '#450A0A',
+                        'dark-on-error-container': '#FECACA',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '20px',
+                        'gutter-xl': '24px',
+                        'section': '28px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Inter"', 'sans-serif'],
+                        'headline': ['"Inter"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                        'mono': ['"JetBrains Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+                        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+                        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+                        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+                        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '200ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+
+        @keyframes floatSubtle {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes floatFab {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(1);
+                opacity: 0.55;
+            }
+
+            70% {
+                transform: scale(1.28);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1.28);
+                opacity: 0;
+            }
+        }
+
+        @keyframes particleFlow {
+            0% {
+                stroke-dashoffset: 24;
+            }
+
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes modalScaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-float-subtle {
+            animation: floatSubtle 5.5s ease-in-out infinite;
+        }
+
+        .animate-float-fab {
+            animation: floatFab 4s ease-in-out infinite;
+        }
+
+        .animate-fade-up {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.2, 0, 0, 1) both;
+        }
+
+        .animate-pulse-ring {
+            animation: pulseRing 2.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+        }
+
+        .animate-particle-line {
+            stroke-dasharray: 4 8;
+            animation: particleFlow 1.1s linear infinite;
+        }
+
+        .animate-modal-in {
+            animation: modalScaleIn 0.2s cubic-bezier(0.2, 0, 0, 1) both;
+        }
+
+        .glow-blue {
+            box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.35), 0 8px 24px -6px rgba(14, 165, 233, 0.22);
+        }
+
+        .glow-red {
+            box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.4), 0 8px 24px -6px rgba(239, 68, 68, 0.2);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.35), 0 12px 32px -8px rgba(99, 102, 241, 0.28);
+        }
+
+        .glow-indigo {
+            box-shadow: 0 0 18px -2px rgba(99, 102, 241, 0.45);
+        }
+
+        .sidebar-collapsed .sidebar-label,
+        .sidebar-collapsed .sidebar-badge,
+        .sidebar-collapsed .sidebar-brand-text,
+        .sidebar-collapsed .sidebar-env-text {
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .animate-float-subtle,
+            .animate-float-fab,
+            .animate-fade-up,
+            .animate-pulse-ring,
+            .animate-particle-line,
+            .animate-modal-in {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased transition-colors duration-surface-enter">
+
+    <div id="app-shell" class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Mobile Sidebar Scrim -->
+        <div id="mobile-scrim" class="fixed inset-0 bg-sidebar-bg opacity-60 z-30 hidden lg:hidden"
+            onclick="toggleMobileSidebar(false)"></div>
+
+        <!-- Fixed Dark Navy Sidebar -->
+        <aside id="sidebar"
+            class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-sidebar-bg text-sidebar-text border-r border-sidebar-border flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:self-start"
+            data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <div class="flex flex-col gap-gutter-lg p-gutter-md">
+                <!-- NEXUS Logo with Subtle Glow -->
+                <div class="flex items-center justify-between h-10 px-2">
+                    <a href="#dashboard" class="flex items-center gap-gutter-sm text-sidebar-text group">
+                        <span
+                            class="w-8 h-8 rounded bg-gradient-to-br from-brand-indigo to-brand-purple glow-indigo flex items-center justify-center shrink-0 transition-transform duration-state-change group-hover:scale-105">
+                            <span class="material-symbols-outlined text-[18px] text-light-on-primary"
+                                aria-hidden="true">hub</span>
+                        </span>
+                        <div class="sidebar-brand-text flex flex-col">
+                            <span data-design-text-token="title-md"
+                                class="font-title text-title-md text-sidebar-text tracking-tight">NEXUS</span>
+                            <span data-design-text-token="label-sm"
+                                class="font-label text-label-sm text-sidebar-muted">AI Control Tower</span>
+                        </div>
+                    </a>
+                    <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar"
+                        class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded text-sidebar-muted hover:text-sidebar-text hover:bg-sidebar-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+                    </button>
+                    <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation"
+                        class="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded text-sidebar-muted hover:text-sidebar-text hover:bg-sidebar-surface">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                    </button>
+                </div>
+
+                <!-- Sidebar Navigation -->
+                <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+                    <a href="#dashboard" aria-current="page"
+                        class="sidebar-nav-item relative flex items-center gap-gutter-sm px-3 py-2 rounded bg-light-primary text-sidebar-text glow-indigo transition-colors duration-state-change">
+                        <span class="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-brand-sky"
+                            aria-hidden="true"></span>
+                        <span class="material-symbols-outlined text-[20px] shrink-0"
+                            style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span>
+                        <span data-design-text-token="label-lg"
+                            class="sidebar-label font-label text-label-lg">Dashboard</span>
+                    </a>
+
+                    <a href="#agent-monitoring"
+                        class="sidebar-nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:text-sidebar-text hover:bg-sidebar-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[20px] shrink-0"
+                            aria-hidden="true">monitoring</span>
+                        <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Agent
+                            Monitoring</span>
+                    </a>
+
+                    <a href="#workflow-visualization"
+                        class="sidebar-nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:text-sidebar-text hover:bg-sidebar-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[20px] shrink-0"
+                            aria-hidden="true">account_tree</span>
+                        <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Workflow
+                            Visualization</span>
+                    </a>
+
+                    <a href="#logs-activity"
+                        class="sidebar-nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:text-sidebar-text hover:bg-sidebar-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">terminal</span>
+                        <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Logs
+                            &amp; Activity</span>
+                    </a>
+
+                    <a href="#failure-analysis"
+                        class="sidebar-nav-item flex items-center justify-between gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:text-sidebar-text hover:bg-sidebar-surface transition-colors duration-state-change">
+                        <span class="flex items-center gap-gutter-sm">
+                            <span class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true">bug_report</span>
+                            <span data-design-text-token="label-lg"
+                                class="sidebar-label font-label text-label-lg">Failure Analysis</span>
+                        </span>
+                        <span id="sidebar-failure-badge" data-design-text-token="label-sm"
+                            class="sidebar-badge font-label text-label-sm px-1.5 py-0.5 rounded-full bg-status-error text-on-status-error tabular-nums">1</span>
+                    </a>
+
+                    <a href="#cost-monitoring" onclick="openCostModal(); return false;"
+                        class="sidebar-nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:text-sidebar-text hover:bg-sidebar-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">payments</span>
+                        <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Cost
+                            Monitoring</span>
+                    </a>
+
+                    <a href="#human-control"
+                        class="sidebar-nav-item flex items-center justify-between gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:text-sidebar-text hover:bg-sidebar-surface transition-colors duration-state-change">
+                        <span class="flex items-center gap-gutter-sm">
+                            <span class="material-symbols-outlined text-[20px] shrink-0"
+                                aria-hidden="true">verified_user</span>
+                            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Human
+                                Control</span>
+                        </span>
+                        <span id="sidebar-approval-badge" data-component-id="badge-numeric" data-component-type="badge"
+                            data-component-variant="numeric" role="status"
+                            class="sidebar-badge inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary tabular-nums">
+                            <span id="sidebar-approval-count" data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+                        </span>
+                    </a>
+
+                    <a href="#settings" onclick="openSettingsModal(); return false;"
+                        class="sidebar-nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:text-sidebar-text hover:bg-sidebar-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+                        <span data-design-text-token="label-lg"
+                            class="sidebar-label font-label text-label-lg">Settings</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="p-gutter-md border-t border-sidebar-border">
+                <div class="flex items-center gap-gutter-sm px-2 py-2 rounded bg-sidebar-surface">
+                    <span id="sidebar-backend-dot" class="w-2 h-2 rounded-full bg-status-success shrink-0" aria-hidden="true"></span>
+                    <div class="sidebar-env-text flex flex-col">
+                        <span id="sidebar-backend-mode" data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-text">Demo
+                            Mode Active</span>
+                        <span id="sidebar-backend-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-sidebar-muted">FastAPI
+                            Ready</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Column -->
+        <div class="flex-1 min-w-0 flex flex-col">
+
+            <!-- Sticky Top Header -->
+            <header
+                class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-xl py-3 flex flex-wrap items-center justify-between gap-gutter-md transition-colors duration-surface-enter">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                    <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation"
+                        class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+                    </button>
+                    <div class="flex flex-col min-w-0">
+                        <div class="flex items-center gap-gutter-sm">
+                            <h1 data-design-text-token="headline-md"
+                                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                                Dashboard</h1>
+                            <span id="data-source-badge" data-design-text-token="label-sm"
+                                class="font-label text-label-sm px-2 py-0.5 rounded-full bg-brand-purple-tint text-on-brand-purple-tint shrink-0">Demo
+                                Data</span>
+                        </div>
+                        <p data-design-text-token="body-sm"
+                            class="hidden sm:block font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+                            Monitor and manage your AI-powered software development workflows.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <!-- Client Project Selector -->
+                    <div
+                        class="flex items-center gap-1.5 bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-2.5 py-1.5">
+                        <span class="material-symbols-outlined text-[16px] text-brand-indigo"
+                            aria-hidden="true">folder_managed</span>
+                        <label for="project-selector" class="sr-only">Select client project</label>
+                        <select id="project-selector" onchange="switchProject(this.value)"
+                            class="bg-transparent border-none p-0 pr-6 text-label-lg font-label text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+                            <option value="fintech">FinTech Core Migration</option>
+                            <option value="erp">Acme Cloud ERP</option>
+                            <option value="medsync">MedSync HIPAA Portal</option>
+                            <option value="retail">RetailOS Checkout v3</option>
+                        </select>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <form data-component-id="searchbar-standard" data-component-type="searchbar"
+                        data-component-variant="standard" role="search" onsubmit="event.preventDefault();"
+                        class="hidden xl:flex items-center w-64 bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-3 py-1.5 gap-gutter-sm focus-within:border-brand-indigo transition-colors duration-state-change">
+                        <span
+                            class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                            aria-hidden="true">search</span>
+                        <input id="global-search" type="search" aria-label="Search agents or workflows"
+                            placeholder="Search agents, traces..." oninput="filterDashboardView(this.value)"
+                            class="w-full bg-transparent border-none p-0 text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+                        <kbd data-design-text-token="mono-sm"
+                            class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Ctrl+K</kbd>
+                    </form>
+
+                    <!-- Notification Icon with Animated Badge -->
+                    <div class="relative">
+                        <button id="notifications-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon"
+                            type="button" onclick="toggleNotifications()" aria-label="Notifications"
+                            class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+                            <span id="notifications-dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-status-error"></span>
+                        </button>
+                        <div id="notifications-popover"
+                            class="hidden absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] z-50 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-xl p-3 flex flex-col gap-2">
+                            <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-2">
+                                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Notifications</span>
+                                <button type="button" onclick="toggleNotifications(false)" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Close</button>
+                            </div>
+                            <ul id="notifications-list" class="flex flex-col gap-2 text-body-sm font-body max-h-60 overflow-y-auto">
+                                <li class="p-2 rounded bg-status-error-tint text-on-status-error-tint">P1 Failure: Coding Agent</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Light/Dark Theme Toggle -->
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon"
+                        type="button" onclick="toggleTheme()" aria-label="Toggle light and dark theme"
+                        class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                        <span id="theme-icon" class="material-symbols-outlined text-[20px]"
+                            aria-hidden="true">dark_mode</span>
+                    </button>
+
+                    <!-- User Profile (Click to Sign In / Manage JWT Session) -->
+                    <button type="button" onclick="openModal('auth-modal')"
+                        class="flex items-center gap-gutter-sm pl-2 border-l border-light-outline-variant dark:border-dark-outline-variant text-left hover:opacity-90">
+                        <span
+                            class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                            <span id="user-initials" data-design-text-token="label-sm" class="font-label text-label-sm">AK</span>
+                        </span>
+                        <span class="hidden sm:flex flex-col">
+                            <span id="user-display-name" data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Alex
+                                Kim</span>
+                            <span id="user-display-role" data-design-text-token="label-sm"
+                                class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Delivery
+                                Lead</span>
+                        </span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Dashboard Body -->
+            <main class="flex-1 w-full max-w-[1600px] mx-auto p-page-margin pb-24 flex flex-col gap-section">
+
+                <!-- Non-blocking API Status / Error Banner -->
+                <div id="api-status-banner" role="alert"
+                    class="hidden p-3 rounded-md border border-status-warning bg-status-warning-tint text-on-status-warning-tint flex items-center justify-between gap-3">
+                    <span id="api-status-banner-text" class="font-body text-body-sm"></span>
+                    <button type="button" onclick="document.getElementById('api-status-banner').classList.add('hidden')"
+                        class="font-label text-label-sm underline shrink-0">Dismiss</button>
+                </div>
+
+                <!-- Section 1: Project Overview – 4 Animated KPI Cards -->
+                <section id="dashboard" aria-label="Project overview metrics"
+                    class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch animate-fade-up">
+                    <!-- KPI 1: Total Client Projects -->
+                    <article
+                        class="animate-float-subtle h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                        <header class="flex items-center justify-between gap-gutter-sm">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Total
+                                Client Projects</span>
+                            <span
+                                class="w-8 h-8 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true">business_center</span>
+                            </span>
+                        </header>
+                        <div class="flex items-end justify-between gap-gutter-sm">
+                            <div class="flex items-baseline gap-gutter-sm">
+                                <span id="kpi-projects" data-target="12" data-design-text-token="display-lg"
+                                    class="kpi-counter font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">12</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-status-success-tint text-on-status-success-tint tabular-nums">+2</span>
+                            </div>
+                            <svg viewBox="0 0 64 24" class="w-16 h-6 shrink-0" aria-hidden="true">
+                                <path d="M2,20 L14,16 L26,18 L38,10 L50,12 L62,4" fill="none" stroke="#6366F1"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                        <p data-design-text-token="body-sm"
+                            class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                            Enterprise accounts in active SDLC</p>
+                    </article>
+
+                    <!-- KPI 2: Active Workflows -->
+                    <article
+                        class="animate-float-subtle h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm"
+                        style="animation-delay: 0.4s;">
+                        <header class="flex items-center justify-between gap-gutter-sm">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Active
+                                Workflows</span>
+                            <span
+                                class="w-8 h-8 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true">account_tree</span>
+                            </span>
+                        </header>
+                        <div class="flex items-end justify-between gap-gutter-sm">
+                            <div class="flex items-baseline gap-gutter-sm">
+                                <span id="kpi-workflows" data-target="28" data-design-text-token="display-lg"
+                                    class="kpi-counter font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">28</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-status-success-tint text-on-status-success-tint tabular-nums">+14%</span>
+                            </div>
+                            <svg viewBox="0 0 64 24" class="w-16 h-6 shrink-0" aria-hidden="true">
+                                <path d="M2,18 L14,19 L26,12 L38,14 L50,6 L62,5" fill="none" stroke="#0EA5E9"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                        <p data-design-text-token="body-sm"
+                            class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                            Parallel CI/CD &amp; feature pipelines</p>
+                    </article>
+
+                    <!-- KPI 3: Total AI Agents -->
+                    <article
+                        class="animate-float-subtle h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm"
+                        style="animation-delay: 0.8s;">
+                        <header class="flex items-center justify-between gap-gutter-sm">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Total
+                                AI Agents</span>
+                            <span
+                                class="w-8 h-8 rounded bg-brand-purple-tint text-on-brand-purple-tint flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+                            </span>
+                        </header>
+                        <div class="flex items-end justify-between gap-gutter-sm">
+                            <div class="flex items-baseline gap-gutter-sm">
+                                <span id="kpi-agents" data-target="10" data-design-text-token="display-lg"
+                                    class="kpi-counter font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">10</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-brand-purple-tint text-on-brand-purple-tint tabular-nums">SDLC</span>
+                            </div>
+                            <svg viewBox="0 0 64 24" class="w-16 h-6 shrink-0" aria-hidden="true">
+                                <path d="M2,14 L14,14 L26,10 L38,10 L50,8 L62,8" fill="none" stroke="#8B5CF6"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                        <p data-design-text-token="body-sm"
+                            class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                            Specialized SDLC agents orchestrated</p>
+                    </article>
+
+                    <!-- KPI 4: Active Failures -->
+                    <article id="kpi-failures-card"
+                        class="animate-float-subtle h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant glow-red rounded-md p-gutter-xl hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm"
+                        style="animation-delay: 1.2s;">
+                        <header class="flex items-center justify-between gap-gutter-sm">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Active
+                                Failures</span>
+                            <span
+                                class="w-8 h-8 rounded bg-status-error-tint text-on-status-error-tint flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+                            </span>
+                        </header>
+                        <div class="flex items-end justify-between gap-gutter-sm">
+                            <div class="flex items-baseline gap-gutter-sm">
+                                <span id="kpi-failures" data-target="1" data-design-text-token="display-lg"
+                                    class="kpi-counter font-display text-display-lg-mobile lg:text-display-lg text-status-error tabular-nums">1</span>
+                                <span id="kpi-failures-badge" data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-status-error-tint text-on-status-error-tint tabular-nums">P1
+                                    Alert</span>
+                            </div>
+                            <svg viewBox="0 0 64 24" class="w-16 h-6 shrink-0" aria-hidden="true">
+                                <path d="M2,20 L14,18 L26,18 L38,16 L50,6 L62,10" fill="none" stroke="#DC2626"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                        <p id="kpi-failures-desc" data-design-text-token="body-sm"
+                            class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                            Coding Agent • 4 downstream impacted</p>
+                    </article>
+                </section>
+
+                <!-- Section 2: Animated Horizontal Workflow Visualization -->
+                <section id="workflow-visualization" aria-label="SDLC workflow pipeline"
+                    class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-md animate-fade-up"
+                    style="animation-delay: 0.08s;">
+                    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+                        <div>
+                            <h2 data-design-text-token="headline-md"
+                                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                                Live SDLC Workflow Pipeline</h2>
+                            <p id="workflow-subtitle" data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                End-to-end 10-agent orchestration for FinTech Core Migration (Illustrative Demo Data)
+                            </p>
+                        </div>
+                        <button type="button" onclick="openModal(&#39;workflow-modal&#39;)"
+                            class="inline-flex items-center gap-gutter-sm px-3.5 py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:scale-[1.02] transition-transform duration-state-change shrink-0">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg whitespace-nowrap">View Full Workflow</span>
+                        </button>
+                    </header>
+
+                    <!-- Horizontal Connected 10-Node Pipeline -->
+                    <div class="w-full overflow-x-auto pb-2">
+                        <div id="pipeline-track" class="min-w-[1040px] flex items-center justify-between gap-1 py-2">
+                            <!-- 1. Requirement -->
+                            <div
+                                class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border border-status-success bg-status-success-tint text-on-status-success-tint w-24 shrink-0">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true">check_circle</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-center">Requirement</span>
+                            </div>
+                            <svg width="26" height="12" class="shrink-0">
+                                <line x1="0" y1="6" x2="26" y2="6" stroke="#059669" stroke-width="2"
+                                    class="animate-particle-line"></line>
+                            </svg>
+
+                            <!-- 2. Planning -->
+                            <div
+                                class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border border-status-success bg-status-success-tint text-on-status-success-tint w-24 shrink-0">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true">check_circle</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-center">Planning</span>
+                            </div>
+                            <svg width="26" height="12" class="shrink-0">
+                                <line x1="0" y1="6" x2="26" y2="6" stroke="#059669" stroke-width="2"
+                                    class="animate-particle-line"></line>
+                            </svg>
+
+                            <!-- 3. Architecture -->
+                            <div
+                                class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border border-status-success bg-status-success-tint text-on-status-success-tint w-24 shrink-0">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true">check_circle</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-center">Architecture</span>
+                            </div>
+                            <svg width="26" height="12" class="shrink-0">
+                                <line x1="0" y1="6" x2="26" y2="6" stroke="#0EA5E9" stroke-width="2"
+                                    class="animate-particle-line"></line>
+                            </svg>
+
+                            <!-- 4. UI/UX (Running) -->
+                            <div
+                                class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border border-brand-sky bg-light-secondary-container text-light-on-secondary-container glow-blue w-24 shrink-0">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-center">UI/UX</span>
+                            </div>
+                            <svg width="26" height="12" class="shrink-0">
+                                <line x1="0" y1="6" x2="26" y2="6" stroke="#DC2626" stroke-width="2"
+                                    class="animate-particle-line"></line>
+                            </svg>
+
+                            <!-- 5. Coding (Failed) -->
+                            <div
+                                class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border border-status-error bg-status-error-tint text-on-status-error-tint glow-red w-24 shrink-0">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-center">Coding</span>
+                            </div>
+                            <svg width="26" height="12" class="shrink-0">
+                                <line x1="0" y1="6" x2="26" y2="6" stroke="#DC2626" stroke-width="2"
+                                    stroke-dasharray="3 3"></line>
+                            </svg>
+
+                            <!-- 6. Code Review (Blocked) -->
+                            <div
+                                class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant w-24 shrink-0">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">block</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-center">Code Review</span>
+                            </div>
+                            <svg width="26" height="12" class="shrink-0">
+                                <line x1="0" y1="6" x2="26" y2="6" stroke="#94A3B8" stroke-width="2"
+                                    stroke-dasharray="3 3"></line>
+                            </svg>
+
+                            <!-- 7. Testing (Blocked) -->
+                            <div
+                                class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant w-24 shrink-0">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">block</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-center">Testing</span>
+                            </div>
+                            <svg width="26" height="12" class="shrink-0">
+                                <line x1="0" y1="6" x2="26" y2="6" stroke="#94A3B8" stroke-width="2"
+                                    stroke-dasharray="3 3"></line>
+                            </svg>
+
+                            <!-- 8. Security (Waiting Approval) -->
+                            <div
+                                class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border border-status-warning bg-status-warning-tint text-on-status-warning-tint w-24 shrink-0">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true">hourglass_top</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-center">Security</span>
+                            </div>
+                            <svg width="26" height="12" class="shrink-0">
+                                <line x1="0" y1="6" x2="26" y2="6" stroke="#94A3B8" stroke-width="2"
+                                    stroke-dasharray="3 3"></line>
+                            </svg>
+
+                            <!-- 9. Deployment (Blocked) -->
+                            <div
+                                class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant w-24 shrink-0">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">block</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-center">Deployment</span>
+                            </div>
+                            <svg width="26" height="12" class="shrink-0">
+                                <line x1="0" y1="6" x2="26" y2="6" stroke="#94A3B8" stroke-width="2"
+                                    stroke-dasharray="3 3"></line>
+                            </svg>
+
+                            <!-- 10. Monitoring (Idle) -->
+                            <div
+                                class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant w-24 shrink-0">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true">pause_circle</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-center">Monitoring</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Ten AI Agents Progress -->
+                <section id="agent-monitoring" aria-label="Ten specialized AI agents" class="flex flex-col gap-gutter-md animate-fade-up"
+                    style="animation-delay: 0.14s;">
+                    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+                        <div>
+                            <h2 data-design-text-token="headline-md"
+                                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                                Ten AI Agents Progress</h2>
+                            <p data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Real-time execution progress across all 10 SDLC agents (Illustrative Demo Data)</p>
+                        </div>
+                    </header>
+
+                    <div id="agents-grid"
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-gutter-md items-stretch">
+                        <!-- 1. Requirement Analysis -->
+                        <article
+                            class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-4 shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                            <div class="flex flex-col gap-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="material-symbols-outlined text-[18px] text-status-success shrink-0"
+                                        aria-hidden="true">description</span>
+                                    <span data-design-text-token="label-sm"
+                                        class="font-label text-label-sm px-2 py-0.5 rounded-full bg-status-success-tint text-on-status-success-tint shrink-0">Completed</span>
+                                </div>
+                                <h3 data-design-text-token="title-md"
+                                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                                    Requirement Analysis</h3>
+                            </div>
+                            <p data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Parsed 42 user stories</p>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center justify-between">
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">100%</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2m
+                                        14s</span>
+                                </div>
+                                <div
+                                    class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                    <div class="agent-bar h-full bg-status-success rounded-full transition-all duration-700"
+                                        data-width="100%" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 2. Project Planning -->
+                        <article
+                            class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-4 shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                            <div class="flex flex-col gap-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="material-symbols-outlined text-[18px] text-status-success shrink-0"
+                                        aria-hidden="true">event_note</span>
+                                    <span data-design-text-token="label-sm"
+                                        class="font-label text-label-sm px-2 py-0.5 rounded-full bg-status-success-tint text-on-status-success-tint shrink-0">Completed</span>
+                                </div>
+                                <h3 data-design-text-token="title-md"
+                                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                                    Project Planning</h3>
+                            </div>
+                            <p data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Generated 6-sprint DAG</p>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center justify-between">
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">100%</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">1m
+                                        48s</span>
+                                </div>
+                                <div
+                                    class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                    <div class="agent-bar h-full bg-status-success rounded-full transition-all duration-700"
+                                        data-width="100%" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 3. Architecture Design -->
+                        <article
+                            class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-4 shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                            <div class="flex flex-col gap-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="material-symbols-outlined text-[18px] text-status-success shrink-0"
+                                        aria-hidden="true">architecture</span>
+                                    <span data-design-text-token="label-sm"
+                                        class="font-label text-label-sm px-2 py-0.5 rounded-full bg-status-success-tint text-on-status-success-tint shrink-0">Completed</span>
+                                </div>
+                                <h3 data-design-text-token="title-md"
+                                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                                    Architecture Design</h3>
+                            </div>
+                            <p data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Approved microservice spec</p>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center justify-between">
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">100%</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3m
+                                        05s</span>
+                                </div>
+                                <div
+                                    class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                    <div class="agent-bar h-full bg-status-success rounded-full transition-all duration-700"
+                                        data-width="100%" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 4. UI/UX Design (Running - Blue Glow) -->
+                        <article
+                            class="h-full bg-light-surface dark:bg-dark-surface border border-brand-sky glow-blue rounded-md p-4 hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="material-symbols-outlined text-[18px] text-brand-sky shrink-0"
+                                        aria-hidden="true">palette</span>
+                                    <h3 data-design-text-token="title-md"
+                                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                                        UI/UX Design</h3>
+                                </div>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">Running</span>
+                            </div>
+                            <p data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Generating component tokens</p>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center justify-between">
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">78%</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2m
+                                        41s</span>
+                                </div>
+                                <div
+                                    class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                    <div class="agent-bar h-full bg-brand-sky rounded-full transition-all duration-700"
+                                        data-width="78%" style="width: 78%;"></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 5. Coding (Failed - Red Glow) -->
+                        <article
+                            class="h-full bg-light-surface dark:bg-dark-surface border border-status-error glow-red rounded-md p-4 hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="material-symbols-outlined text-[18px] text-status-error shrink-0"
+                                        aria-hidden="true">code</span>
+                                    <h3 data-design-text-token="title-md"
+                                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                                        Coding</h3>
+                                </div>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-status-error-tint text-on-status-error-tint shrink-0">Failed</span>
+                            </div>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-status-error">API
+                                Integration Failed</p>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center justify-between">
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">64%</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4m
+                                        12s</span>
+                                </div>
+                                <div
+                                    class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                    <div class="agent-bar h-full bg-status-error rounded-full transition-all duration-700"
+                                        data-width="64%" style="width: 64%;"></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 6. Code Review (Blocked) -->
+                        <article
+                            class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-4 shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span
+                                        class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+                                        aria-hidden="true">rate_review</span>
+                                    <h3 data-design-text-token="title-md"
+                                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                                        Code Review</h3>
+                                </div>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Blocked</span>
+                            </div>
+                            <p data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Waiting on Coding Agent</p>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center justify-between">
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0%</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">--</span>
+                                </div>
+                                <div
+                                    class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                    <div class="h-full bg-light-outline rounded-full" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 7. Testing (Blocked) -->
+                        <article
+                            class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-4 shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span
+                                        class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+                                        aria-hidden="true">science</span>
+                                    <h3 data-design-text-token="title-md"
+                                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                                        Testing</h3>
+                                </div>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Blocked</span>
+                            </div>
+                            <p data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Waiting on Code Review</p>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center justify-between">
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0%</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">--</span>
+                                </div>
+                                <div
+                                    class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                    <div class="h-full bg-light-outline rounded-full" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 8. Security (Waiting Approval) -->
+                        <article
+                            class="h-full bg-light-surface dark:bg-dark-surface border border-status-warning rounded-md p-4 shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="material-symbols-outlined text-[18px] text-status-warning shrink-0"
+                                        aria-hidden="true">shield</span>
+                                    <h3 data-design-text-token="title-md"
+                                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                                        Security</h3>
+                                </div>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-status-warning-tint text-on-status-warning-tint shrink-0">Waiting</span>
+                            </div>
+                            <p data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Waiting for code scan</p>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center justify-between">
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">40%</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">1m
+                                        10s</span>
+                                </div>
+                                <div
+                                    class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                    <div class="agent-bar h-full bg-status-warning rounded-full transition-all duration-700"
+                                        data-width="40%" style="width: 40%;"></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 9. Deployment (Blocked) -->
+                        <article
+                            class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-4 shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span
+                                        class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+                                        aria-hidden="true">rocket_launch</span>
+                                    <h3 data-design-text-token="title-md"
+                                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                                        Deployment</h3>
+                                </div>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Blocked</span>
+                            </div>
+                            <p data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Blocked by Coding failure</p>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center justify-between">
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0%</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">--</span>
+                                </div>
+                                <div
+                                    class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                    <div class="h-full bg-light-outline rounded-full" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 10. Monitoring & Maintenance (Idle) -->
+                        <article
+                            class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-4 shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span
+                                        class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+                                        aria-hidden="true">health_and_safety</span>
+                                    <h3 data-design-text-token="title-md"
+                                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                                        Monitoring</h3>
+                                </div>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Idle</span>
+                            </div>
+                            <p data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Standby for release</p>
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center justify-between">
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0%</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">--</span>
+                                </div>
+                                <div
+                                    class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                                    <div class="h-full bg-light-outline rounded-full" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 4: Failure & Cross-Agent Impact + AI Recovery Recommendation -->
+                <section id="failure-analysis" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch animate-fade-up"
+                    style="animation-delay: 0.2s;">
+
+                    <!-- Left (6 cols): Failure & Cross-Agent Impact Analysis -->
+                    <article id="failure-panel"
+                        class="xl:col-span-6 bg-light-surface dark:bg-dark-surface border border-status-error glow-red rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+                        <header class="flex items-start justify-between gap-gutter-sm">
+                            <div class="flex items-center gap-gutter-sm">
+                                <span
+                                    class="w-10 h-10 rounded bg-status-error-tint text-on-status-error-tint flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-[22px]"
+                                        aria-hidden="true">warning</span>
+                                </span>
+                                <div>
+                                    <h2 data-design-text-token="headline-md"
+                                        class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                                        Failure &amp; Cross-Agent Impact</h2>
+                                    <p id="failure-subtitle" data-design-text-token="body-sm"
+                                        class="font-body text-body-sm text-status-error">Coding Agent • API Integration
+                                        Failed</p>
+                                </div>
+                            </div>
+                            <span id="failure-severity-badge" data-design-text-token="label-sm"
+                                class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-status-error-tint text-on-status-error-tint shrink-0">High
+                                Severity</span>
+                        </header>
+
+                        <div id="failure-error-box" class="p-3 rounded bg-status-error-tint text-on-status-error-tint flex flex-col gap-1">
+                            <span id="failure-error-msg" data-design-text-token="mono-sm" class="font-mono text-mono-sm">Error: Stripe v3
+                                webhook signature verification failed (HTTP 401)</span>
+                            <span id="failure-impact-summary" data-design-text-token="body-sm" class="font-body text-body-sm">4 downstream agents
+                                affected (1 direct, 3 indirect)</span>
+                        </div>
+
+                        <div id="failure-impact-list" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                            <div
+                                class="p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-2">
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Code
+                                    Review</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-status-error-tint text-on-status-error-tint shrink-0 whitespace-nowrap">Blocked
+                                    (Direct)</span>
+                            </div>
+                            <div
+                                class="p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-2">
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Testing</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Blocked</span>
+                            </div>
+                            <div
+                                class="p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-2">
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Security</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-status-warning-tint text-on-status-warning-tint">Waiting
+                                    for code</span>
+                            </div>
+                            <div
+                                class="p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-2">
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Deployment</span>
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Blocked</span>
+                            </div>
+                        </div>
+
+                        <footer
+                            class="flex flex-wrap items-center gap-gutter-sm pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                            <button type="button" onclick="openModal(&#39;failure-modal&#39;)"
+                                class="px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                                <span data-design-text-token="label-lg" class="font-label text-label-lg">View Failure
+                                    Details</span>
+                            </button>
+                            <button type="button" onclick="askAiQuestion(&#39;Why did an agent fail?&#39;)"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:scale-[1.02] transition-transform duration-state-change">
+                                <span class="material-symbols-outlined text-[16px]"
+                                    aria-hidden="true">auto_awesome</span>
+                                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ask AI for
+                                    Solution</span>
+                            </button>
+                        </footer>
+                    </article>
+
+                    <!-- Right (6 cols): AI Recovery Recommendation Panel (Glassmorphism + Purple-Blue Glow) -->
+                    <article
+                        class="xl:col-span-6 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border border-brand-purple glow-purple rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+                        <header class="flex items-start justify-between gap-gutter-sm">
+                            <div class="flex items-center gap-gutter-sm">
+                                <span
+                                    class="w-10 h-10 rounded bg-gradient-to-br from-brand-indigo to-brand-purple text-light-on-primary flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-[20px]"
+                                        aria-hidden="true">auto_awesome</span>
+                                </span>
+                                <div>
+                                    <h2 data-design-text-token="headline-md"
+                                        class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                                        AI Recovery Recommendation</h2>
+                                    <p data-design-text-token="body-sm"
+                                        class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                        Human approval required before execution</p>
+                                </div>
+                            </div>
+                            <span data-design-text-token="label-sm"
+                                class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-brand-purple-tint text-on-brand-purple-tint shrink-0">AI
+                                Guided</span>
+                        </header>
+
+                        <p id="recovery-summary" data-design-text-token="body-md"
+                            class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                            Your Coding Agent encountered an API integration error. Four downstream agents are affected.
+                        </p>
+
+                        <ol id="recovery-steps-list" class="flex flex-col gap-2">
+                            <li
+                                class="flex items-center gap-2.5 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm w-5 h-5 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">1</span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Inspect
+                                    API integration error</span>
+                            </li>
+                            <li
+                                class="flex items-center gap-2.5 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm w-5 h-5 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">2</span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Correct
+                                    generated code</span>
+                            </li>
+                            <li
+                                class="flex items-center gap-2.5 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm w-5 h-5 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">3</span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Retry
+                                    Coding Agent</span>
+                            </li>
+                            <li
+                                class="flex items-center gap-2.5 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm w-5 h-5 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">4</span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Validate
+                                    the output</span>
+                            </li>
+                            <li
+                                class="flex items-center gap-2.5 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm w-5 h-5 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">5</span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Resume
+                                    dependent agents after successful completion</span>
+                            </li>
+                        </ol>
+
+                        <footer
+                            class="flex flex-wrap items-center gap-gutter-sm pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                            <button type="button" onclick="askAiQuestion(&#39;How can I resolve this error?&#39;)"
+                                class="px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ask AI</span>
+                            </button>
+                            <button type="button"
+                                onclick="openApprovalModal(&#39;Coding Agent Recovery Plan&#39;, &#39;Coding Agent&#39;)"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary glow-purple hover:scale-[1.02] transition-transform duration-state-change">
+                                <span class="material-symbols-outlined text-[16px]"
+                                    aria-hidden="true">verified_user</span>
+                                <span data-design-text-token="label-lg" class="font-label text-label-lg">Request
+                                    Approval</span>
+                            </button>
+                        </footer>
+                    </article>
+                </section>
+
+                <!-- Section 5: Recent Activities Timeline + Pending Human Approvals -->
+                <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch animate-fade-up"
+                    style="animation-delay: 0.25s;">
+
+                    <!-- Left (7 cols): Recent Activities Timeline -->
+                    <article id="logs-activity"
+                        class="xl:col-span-7 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+                        <header class="flex items-center justify-between gap-gutter-sm">
+                            <div>
+                                <h2 data-design-text-token="headline-md"
+                                    class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                                    Recent Activities</h2>
+                                <p data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                    Chronological agent lifecycle events</p>
+                            </div>
+                            <span data-design-text-token="mono-sm"
+                                class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Live
+                                Stream</span>
+                        </header>
+
+                        <ol id="recent-activities-list"
+                            class="relative border-l border-light-outline-variant dark:border-dark-outline-variant ml-2 pl-5 flex flex-col gap-gutter-md">
+                            <li class="relative flex items-center justify-between gap-2">
+                                <span class="absolute -left-[25px] w-2.5 h-2.5 rounded-full bg-status-success"></span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Requirement
+                                    Analysis completed</span>
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:12
+                                    UTC</span>
+                            </li>
+                            <li class="relative flex items-center justify-between gap-2">
+                                <span class="absolute -left-[25px] w-2.5 h-2.5 rounded-full bg-status-success"></span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Project
+                                    Planning completed</span>
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:15
+                                    UTC</span>
+                            </li>
+                            <li class="relative flex items-center justify-between gap-2">
+                                <span class="absolute -left-[25px] w-2.5 h-2.5 rounded-full bg-status-success"></span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Architecture
+                                    Design completed</span>
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:19
+                                    UTC</span>
+                            </li>
+                            <li class="relative flex items-center justify-between gap-2">
+                                <span class="absolute -left-[25px] w-2.5 h-2.5 rounded-full bg-brand-sky"></span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Coding
+                                    Agent started</span>
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:21
+                                    UTC</span>
+                            </li>
+                            <li class="relative flex items-center justify-between gap-2">
+                                <span class="absolute -left-[25px] w-2.5 h-2.5 rounded-full bg-status-error"></span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-status-error">Coding Agent encountered an
+                                    error</span>
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:25
+                                    UTC</span>
+                            </li>
+                            <li class="relative flex items-center justify-between gap-2">
+                                <span class="absolute -left-[25px] w-2.5 h-2.5 rounded-full bg-light-outline"></span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Code
+                                    Review blocked</span>
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:25
+                                    UTC</span>
+                            </li>
+                            <li class="relative flex items-center justify-between gap-2">
+                                <span class="absolute -left-[25px] w-2.5 h-2.5 rounded-full bg-brand-purple"></span>
+                                <span data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">AI
+                                    recovery suggestion generated</span>
+                                <span data-design-text-token="mono-sm"
+                                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14:26
+                                    UTC</span>
+                            </li>
+                        </ol>
+                    </article>
+
+                    <!-- Right (5 cols): Pending Human Approvals -->
+                    <article id="human-control"
+                        class="xl:col-span-5 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl shadow-md flex flex-col justify-between gap-gutter-md">
+                        <header class="flex items-start justify-between gap-gutter-sm">
+                            <div>
+                                <h2 data-design-text-token="headline-md"
+                                    class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                                    Pending Human Approvals</h2>
+                                <p data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                    Governance gates awaiting manager sign-off</p>
+                            </div>
+                            <span id="pending-approvals-badge" data-design-text-token="label-sm"
+                                class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-status-warning-tint text-on-status-warning-tint shrink-0 whitespace-nowrap">3
+                                pending</span>
+                        </header>
+
+                        <div id="pending-approvals-list" class="flex flex-col gap-gutter-sm">
+                            <div
+                                class="p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span data-design-text-token="title-md"
+                                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Coding
+                                        Agent retry request</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Coding</span>
+                                </div>
+                                <p data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                    Apply Stripe webhook HMAC patch and re-run build.</p>
+                                <div class="flex items-center gap-gutter-sm">
+                                    <button type="button"
+                                        onclick="openApprovalModal(&#39;Coding Agent retry request&#39;, &#39;Coding Agent&#39;)"
+                                        class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90">
+                                        <span data-design-text-token="label-sm"
+                                            class="font-label text-label-sm">Approve</span>
+                                    </button>
+                                    <button type="button"
+                                        onclick="openApprovalModal(&#39;Reject Coding Agent retry&#39;, &#39;Coding Agent&#39;)"
+                                        class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">
+                                        <span data-design-text-token="label-sm"
+                                            class="font-label text-label-sm">Reject</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div
+                                class="p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span data-design-text-token="title-md"
+                                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Architecture
+                                        output approval</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Architecture</span>
+                                </div>
+                                <p data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                    Confirm Redis event-bus topology for FinTech Core.</p>
+                                <div class="flex items-center gap-gutter-sm">
+                                    <button type="button"
+                                        onclick="openApprovalModal(&#39;Architecture output approval&#39;, &#39;Architecture Design&#39;)"
+                                        class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90">
+                                        <span data-design-text-token="label-sm"
+                                            class="font-label text-label-sm">Approve</span>
+                                    </button>
+                                    <button type="button"
+                                        onclick="openApprovalModal(&#39;Reject Architecture output&#39;, &#39;Architecture Design&#39;)"
+                                        class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">
+                                        <span data-design-text-token="label-sm"
+                                            class="font-label text-label-sm">Reject</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div
+                                class="p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span data-design-text-token="title-md"
+                                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Deployment
+                                        approval</span>
+                                    <span data-design-text-token="mono-sm"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Deployment</span>
+                                </div>
+                                <p data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                    Pre-authorize staging canary slot once tests pass.</p>
+                                <div class="flex items-center gap-gutter-sm">
+                                    <button type="button"
+                                        onclick="openApprovalModal(&#39;Deployment approval&#39;, &#39;Deployment&#39;)"
+                                        class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90">
+                                        <span data-design-text-token="label-sm"
+                                            class="font-label text-label-sm">Approve</span>
+                                    </button>
+                                    <button type="button"
+                                        onclick="openApprovalModal(&#39;Reject Deployment&#39;, &#39;Deployment&#39;)"
+                                        class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface">
+                                        <span data-design-text-token="label-sm"
+                                            class="font-label text-label-sm">Reject</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Floating NEXUS AI Assistant Button (Bottom-Right) -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <span class="animate-pulse-ring absolute inset-0 rounded-full bg-brand-purple" aria-hidden="true"></span>
+        <button type="button" onclick="toggleAiChat()" aria-label="Open NEXUS AI Assistant"
+            class="animate-float-fab relative w-14 h-14 rounded-full bg-gradient-to-br from-brand-indigo to-brand-purple text-light-on-primary glow-purple flex items-center justify-center hover:scale-105 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">auto_awesome</span>
+        </button>
+    </div>
+
+    <!-- NEXUS AI Assistant Glassmorphism Chat Panel -->
+    <aside id="ai-chat-panel"
+        class="hidden fixed bottom-24 right-6 z-40 w-[380px] max-w-[calc(100vw-3rem)] bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md border border-brand-purple glow-purple rounded-lg shadow-2xl flex flex-col overflow-hidden animate-modal-in">
+        <header
+            class="px-4 py-3 bg-gradient-to-r from-light-primary to-brand-purple text-light-on-primary flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+                <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md">NEXUS AI Assistant</h3>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm opacity-90">Your intelligent
+                        workflow assistant (Demo)</p>
+                </div>
+            </div>
+            <button type="button" onclick="toggleAiChat(false)" aria-label="Close AI Assistant"
+                class="w-7 h-7 rounded flex items-center justify-center hover:bg-light-surface/20">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+        </header>
+
+        <div id="ai-chat-history" class="p-4 h-64 overflow-y-auto flex flex-col gap-3">
+            <div
+                class="p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm">Hello! I am monitoring 10 SDLC agents
+                    for FinTech Core Migration. Ask me about failures, impacted agents, or cost.</p>
+            </div>
+        </div>
+
+        <!-- Suggested Question Chips -->
+        <div class="px-4 pb-2 flex flex-wrap gap-1.5">
+            <button type="button" onclick="askAiQuestion(&#39;What is the current project progress?&#39;)"
+                class="px-2 py-1 rounded-full bg-brand-purple-tint text-on-brand-purple-tint hover:opacity-90">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Project progress?</span>
+            </button>
+            <button type="button" onclick="askAiQuestion(&#39;Why did an agent fail?&#39;)"
+                class="px-2 py-1 rounded-full bg-brand-purple-tint text-on-brand-purple-tint hover:opacity-90">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Why did it fail?</span>
+            </button>
+            <button type="button" onclick="askAiQuestion(&#39;Which agents are affected?&#39;)"
+                class="px-2 py-1 rounded-full bg-brand-purple-tint text-on-brand-purple-tint hover:opacity-90">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Affected agents?</span>
+            </button>
+            <button type="button" onclick="askAiQuestion(&#39;Which agent has the highest AI cost?&#39;)"
+                class="px-2 py-1 rounded-full bg-brand-purple-tint text-on-brand-purple-tint hover:opacity-90">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Highest AI cost?</span>
+            </button>
+        </div>
+
+        <form onsubmit="event.preventDefault(); sendChatInput();"
+            class="p-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-2">
+            <input id="ai-chat-input" type="text" placeholder="Ask NEXUS AI..."
+                class="flex-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-1.5 text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-brand-indigo focus:ring-0">
+            <button type="submit" aria-label="Send message"
+                class="w-9 h-9 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            </button>
+        </form>
+    </aside>
+
+    <!-- Approval Confirmation Modal -->
+    <div id="approval-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sidebar-bg bg-opacity-50"
+        onclick="if (event.target === this) closeModal(&#39;approval-modal&#39;);">
+        <div
+            class="animate-modal-in w-full max-w-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <h3 id="approval-modal-title" data-design-text-token="headline-md"
+                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Confirm Action
+            </h3>
+            <p id="approval-modal-desc" data-design-text-token="body-sm"
+                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Confirm
+                governance decision for this agent.</p>
+            <div class="flex flex-col gap-1">
+                <label for="approval-decision-notes" data-design-text-token="label-sm"
+                    class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Decision
+                    Notes / Audit Reason</label>
+                <textarea id="approval-decision-notes" rows="2"
+                    placeholder="Enter operator rationale for audit log..."
+                    class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-brand-indigo focus:ring-0"></textarea>
+            </div>
+            <p id="approval-modal-error" class="hidden font-body text-body-sm text-status-error"></p>
+            <div class="flex items-center justify-end gap-gutter-sm pt-2">
+                <button type="button" onclick="closeModal(&#39;approval-modal&#39;)"
+                    class="px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+                </button>
+                <button id="approval-confirm-btn" type="button" onclick="confirmApprovalDecision()"
+                    class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm Decision</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Failure Details Modal -->
+    <div id="failure-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sidebar-bg bg-opacity-50"
+        onclick="if (event.target === this) closeModal(&#39;failure-modal&#39;);">
+        <div
+            class="animate-modal-in w-full max-w-lg bg-light-surface dark:bg-dark-surface border border-status-error glow-red rounded-md shadow-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <h3 id="failure-modal-title" data-design-text-token="headline-md"
+                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Coding Agent —
+                Stack Trace</h3>
+            <pre id="failure-modal-trace" class="p-3 rounded bg-sidebar-bg text-sidebar-text font-mono text-mono-sm overflow-x-auto">POST /v3/webhooks/stripe -&gt; 401 Unauthorized
+Reason: Webhook HMAC-SHA256 header mismatch
+Impact: Code Review, Testing, Security, Deployment</pre>
+            <div class="flex justify-end">
+                <button type="button" onclick="closeModal(&#39;failure-modal&#39;)"
+                    class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workflow Detail Modal -->
+    <div id="workflow-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sidebar-bg bg-opacity-50"
+        onclick="if (event.target === this) closeModal(&#39;workflow-modal&#39;);">
+        <div
+            class="animate-modal-in w-full max-w-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="headline-md"
+                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Full Workflow
+                Orchestration</h3>
+            <p id="workflow-modal-desc" data-design-text-token="body-sm"
+                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Stages
+                1–3 completed. Stage 4 (UI/UX) running at 78%. Stage 5 (Coding) paused on API integration error; stages
+                6–9 waiting for recovery approval.</p>
+            <div id="workflow-modal-dag" class="flex flex-col gap-2 max-h-60 overflow-y-auto text-body-sm font-body"></div>
+            <div class="flex justify-end">
+                <button type="button" onclick="closeModal(&#39;workflow-modal&#39;)"
+                    class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cost Monitoring Modal -->
+    <div id="cost-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sidebar-bg bg-opacity-50"
+        onclick="if (event.target === this) closeModal(&#39;cost-modal&#39;);">
+        <div
+            class="animate-modal-in w-full max-w-2xl bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="headline-md"
+                    class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">AI Agent Cost
+                    Monitoring</h3>
+                <span id="cost-source-badge" data-design-text-token="label-sm"
+                    class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-brand-purple-tint text-on-brand-purple-tint">Simulated
+                    Telemetry</span>
+            </div>
+            <div id="cost-modal-summary" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm"></div>
+            <div id="cost-modal-agents" class="max-h-64 overflow-y-auto border border-light-outline-variant dark:border-dark-outline-variant rounded p-3 flex flex-col gap-2"></div>
+            <div class="flex justify-end">
+                <button type="button" onclick="closeModal(&#39;cost-modal&#39;)"
+                    class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sidebar-bg bg-opacity-50"
+        onclick="if (event.target === this) closeModal(&#39;settings-modal&#39;);">
+        <div
+            class="animate-modal-in w-full max-w-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="headline-md"
+                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Control Tower
+                Settings</h3>
+            <div id="settings-modal-body" class="flex flex-col gap-2 text-body-sm font-body"></div>
+            <div class="flex flex-col gap-1 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <label for="settings-api-base-input" data-design-text-token="label-sm"
+                    class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Backend
+                    API Base URL</label>
+                <div class="flex items-center gap-2">
+                    <input id="settings-api-base-input" type="text"
+                        class="flex-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-1.5 text-mono-sm font-mono text-light-on-surface dark:text-dark-on-surface">
+                    <button type="button" onclick="saveApiBaseSetting()"
+                        class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary text-label-sm font-label">Apply</button>
+                </div>
+            </div>
+            <div class="flex justify-end">
+                <button type="button" onclick="closeModal(&#39;settings-modal&#39;)"
+                    class="px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication / Operator Session Modal -->
+    <div id="auth-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sidebar-bg bg-opacity-50"
+        onclick="if (event.target === this) closeModal(&#39;auth-modal&#39;);">
+        <div
+            class="animate-modal-in w-full max-w-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="headline-md"
+                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Operator Session
+                (JWT)</h3>
+            <p id="auth-session-status" data-design-text-token="body-sm"
+                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sign in or
+                register to authorize human approvals and agent control actions.</p>
+            <div class="flex flex-col gap-2">
+                <input id="auth-username" type="text" placeholder="Username (e.g. lead_kim)"
+                    class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                <input id="auth-password" type="password" placeholder="Password (min 8 chars)"
+                    class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                <select id="auth-role"
+                    class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                    <option value="delivery_lead">Role for New Account: Delivery Lead (Approver)</option>
+                    <option value="operator">Role for New Account: Operator</option>
+                    <option value="admin">Role for New Account: Admin</option>
+                    <option value="viewer">Role for New Account: Viewer</option>
+                </select>
+            </div>
+            <p id="auth-modal-feedback" class="hidden font-body text-body-sm text-status-error"></p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <button type="button" onclick="logoutOperator()"
+                    class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-label-sm font-label">Sign
+                    Out</button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="registerOperator()"
+                        class="px-3 py-2 rounded border border-brand-indigo text-brand-indigo text-label-sm font-label">Register</button>
+                    <button type="button" onclick="loginOperator()"
+                        class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary text-label-sm font-label">Sign
+                        In</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatDuration(ms) {
+            var n = Number(ms);
+            if (!n || n <= 0) return '--';
+            var totalSec = Math.round(n / 1000);
+            var mins = Math.floor(totalSec / 60);
+            var secs = totalSec % 60;
+            return mins > 0 ? (mins + 'm ' + secs + 's') : (secs + 's');
+        }
+
+        function formatUtcShort(iso) {
+            if (!iso) return '--';
+            var d = new Date(iso);
+            if (isNaN(d.getTime())) return String(iso);
+            var hh = String(d.getUTCHours()).padStart(2, '0');
+            var mm = String(d.getUTCMinutes()).padStart(2, '0');
+            return hh + ':' + mm + ' UTC';
+        }
+
+        var nexusState = {
+            liveConnected: false,
+            projectKey: 'fintech',
+            overview: null,
+            monitoringAgents: [],
+            pendingApprovalCtx: null,
+            wsConnection: null,
+            wsReconnectAttempt: 0
+        };
+
+        function getStoredToken() {
+            try { return window.sessionStorage.getItem('nexus_jwt') || ''; } catch (_e) { return ''; }
+        }
+
+        function getStoredUser() {
+            try {
+                var raw = window.sessionStorage.getItem('nexus_user');
+                return raw ? JSON.parse(raw) : null;
+            } catch (_e) {
+                return null;
+            }
+        }
+
+        function setStoredSession(token, user) {
+            try {
+                if (token) {
+                    window.sessionStorage.setItem('nexus_jwt', token);
+                    window.sessionStorage.setItem('nexus_user', JSON.stringify(user || {}));
+                } else {
+                    window.sessionStorage.removeItem('nexus_jwt');
+                    window.sessionStorage.removeItem('nexus_user');
+                }
+            } catch (_e) { /* ignore storage errors */ }
+            renderUserProfile();
+        }
+
+        function renderUserProfile() {
+            var user = getStoredUser();
+            var initialsEl = document.getElementById('user-initials');
+            var nameEl = document.getElementById('user-display-name');
+            var roleEl = document.getElementById('user-display-role');
+            var statusEl = document.getElementById('auth-session-status');
+            if (user && user.username) {
+                var display = user.full_name || user.username;
+                var parts = display.trim().split(/\s+/);
+                var initials = parts.length >= 2
+                    ? (parts[0][0] + parts[1][0]).toUpperCase()
+                    : display.slice(0, 2).toUpperCase();
+                if (initialsEl) initialsEl.textContent = initials;
+                if (nameEl) nameEl.textContent = display;
+                if (roleEl) roleEl.textContent = (user.role || 'viewer').replace(/_/g, ' ');
+                if (statusEl) statusEl.textContent = 'Signed in as ' + user.username + ' (' + (user.role || 'viewer') + ').';
+            } else {
+                if (initialsEl) initialsEl.textContent = 'AK';
+                if (nameEl) nameEl.textContent = 'Alex Kim';
+                if (roleEl) roleEl.textContent = 'Sign In (Demo)';
+                if (statusEl) statusEl.textContent = 'Sign in or register to authorize human approvals and agent control actions.';
+            }
+        }
+
+        function showApiBanner(message) {
+            var banner = document.getElementById('api-status-banner');
+            var text = document.getElementById('api-status-banner-text');
+            if (banner && text && message) {
+                text.textContent = message;
+                banner.classList.remove('hidden');
+            }
+        }
+
+        function setDataSourceState(modeLabel) {
+            var badge = document.getElementById('data-source-badge');
+            if (badge) badge.textContent = modeLabel;
+        }
+
+        function toggleTheme() {
+            var isDark = document.documentElement.classList.toggle('dark');
+            var icon = document.getElementById('theme-icon');
+            if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        }
+
+        function toggleDesktopSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+            sidebar.classList.toggle('w-64', !isCollapsed);
+            sidebar.classList.toggle('w-[72px]', isCollapsed);
+        }
+
+        function toggleMobileSidebar(open) {
+            var sidebar = document.getElementById('sidebar');
+            var scrim = document.getElementById('mobile-scrim');
+            sidebar.classList.toggle('-translate-x-full', !open);
+            scrim.classList.toggle('hidden', !open);
+        }
+
+        function switchProject(val) {
+            nexusState.projectKey = val || 'fintech';
+            if (nexusState.liveConnected) {
+                loadLiveControlTower(nexusState.projectKey);
+                return;
+            }
+            var map = {
+                fintech: { name: 'FinTech Core Migration', workflows: 28, failures: 1 },
+                erp: { name: 'Acme Cloud ERP', workflows: 19, failures: 0 },
+                medsync: { name: 'MedSync HIPAA Portal', workflows: 14, failures: 1 },
+                retail: { name: 'RetailOS Checkout v3', workflows: 22, failures: 0 }
+            };
+            var p = map[val] || map.fintech;
+            document.getElementById('workflow-subtitle').textContent = 'End-to-end 10-agent orchestration for ' + p.name + ' (Illustrative Demo Data)';
+            document.getElementById('kpi-workflows').textContent = p.workflows;
+            document.getElementById('kpi-failures').textContent = p.failures;
+        }
+
+        function openModal(id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
+            if (id === 'failure-modal' && nexusState.liveConnected) {
+                loadFailureModalDetails();
+            } else if (id === 'workflow-modal' && nexusState.liveConnected) {
+                loadWorkflowModalDetails();
+            }
+        }
+
+        function closeModal(id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        }
+
+        function openApprovalModal(title, agent, mode, approvalId) {
+            nexusState.pendingApprovalCtx = {
+                title: title,
+                agent: agent,
+                mode: mode || ((title || '').toLowerCase().indexOf('reject') !== -1 ? 'reject' : 'approve'),
+                approvalId: approvalId || null
+            };
+            document.getElementById('approval-modal-title').textContent = title;
+            document.getElementById('approval-modal-desc').textContent = 'Confirm human-in-the-loop ' +
+                nexusState.pendingApprovalCtx.mode + ' decision for ' + agent + (nexusState.liveConnected ? ' (Live API).' : ' (Demo).');
+            var notes = document.getElementById('approval-decision-notes');
+            if (notes) notes.value = '';
+            var errEl = document.getElementById('approval-modal-error');
+            if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
+            openModal('approval-modal');
+        }
+
+        async function confirmApprovalDecision() {
+            var ctx = nexusState.pendingApprovalCtx;
+            var errEl = document.getElementById('approval-modal-error');
+            if (!ctx || !nexusState.liveConnected || !ctx.approvalId) {
+                closeModal('approval-modal');
+                return;
+            }
+            if (!getStoredToken()) {
+                if (errEl) {
+                    errEl.textContent = 'Sign in with a Delivery Lead or Admin account first.';
+                    errEl.classList.remove('hidden');
+                }
+                openModal('auth-modal');
+                return;
+            }
+            var notes = (document.getElementById('approval-decision-notes').value || '').trim() ||
+                ('Operator decision recorded from Control Tower UI (' + ctx.mode + ').');
+            try {
+                var action = ctx.mode === 'reject' ? 'reject' : 'approve';
+                await window.nexusApi.request('/approvals/' + ctx.approvalId + '/' + action, {
+                    method: 'POST',
+                    body: { decision_notes: notes }
+                });
+                closeModal('approval-modal');
+                await loadLiveControlTower(nexusState.projectKey);
+            } catch (err) {
+                if (errEl) {
+                    errEl.textContent = err && err.message ? err.message : 'Unable to submit approval decision.';
+                    errEl.classList.remove('hidden');
+                }
+            }
+        }
+
+        function openRequestRecoveryApprovalModal() {
+            var approvals = (nexusState.overview && nexusState.overview.pending_approvals) || [];
+            if (approvals.length > 0) {
+                openApprovalModal(approvals[0].title, approvals[0].stage_key || 'Coding Agent', 'approve', approvals[0].id);
+            } else {
+                openApprovalModal('Coding Agent Recovery Plan', 'Coding Agent', 'approve', null);
+            }
+        }
+
+        function toggleAiChat(force) {
+            var panel = document.getElementById('ai-chat-panel');
+            if (typeof force === 'boolean') {
+                panel.classList.toggle('hidden', !force);
+            } else {
+                panel.classList.toggle('hidden');
+            }
+        }
+
+        var demoAnswers = {
+            'What is the current project progress?': 'FinTech Core Migration is 48% complete: 3 agents completed, UI/UX at 78%, Coding paused at 64%.',
+            'Why did an agent fail?': 'Coding Agent failed due to a Stripe v3 webhook HMAC signature mismatch (HTTP 401).',
+            'Which agents are affected?': '4 downstream agents: Code Review (Blocked), Testing (Blocked), Security (Waiting for code), and Deployment (Blocked).',
+            'How can I resolve this error?': 'Inspect the webhook secret config, patch the generated signature verifier, retry Coding Agent, and approve downstream resume.',
+            'Which agent has the highest AI cost?': 'Coding Agent accounts for 38% of token spend ($412/24h) due to multi-file context synthesis.',
+            'What happens if I pause this agent?': 'Downstream agents remain safely queued without consuming tokens until you resume or approve recovery.'
+        };
+
+        async function askAiQuestion(q) {
+            toggleAiChat(true);
+            var history = document.getElementById('ai-chat-history');
+            var userMsg = document.createElement('div');
+            userMsg.className = 'self-end p-2.5 rounded-md bg-light-primary text-light-on-primary text-body-sm font-body max-w-[85%]';
+            userMsg.textContent = q;
+            history.appendChild(userMsg);
+
+            var botMsg = document.createElement('div');
+            botMsg.className = 'p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-body-sm font-body max-w-[90%]';
+            botMsg.textContent = 'Querying live agent telemetry...';
+            history.appendChild(botMsg);
+            history.scrollTop = history.scrollHeight;
+
+            if (nexusState.liveConnected) {
+                try {
+                    var res = await window.nexusApi.request('/ai/query', {
+                        method: 'POST',
+                        body: { project_key: nexusState.projectKey, question: q }
+                    });
+                    botMsg.textContent = (res && res.answer) || 'No telemetry summary available.';
+                    history.scrollTop = history.scrollHeight;
+                    return;
+                } catch (_err) {
+                    /* fall through to offline/demo fallback */
+                }
+            }
+            botMsg.textContent = (demoAnswers[q] || 'Demo response: Analyzing telemetry across all 10 SDLC agents for your query.') + ' (Demo AI)';
+            history.scrollTop = history.scrollHeight;
+        }
+
+        function sendChatInput() {
+            var input = document.getElementById('ai-chat-input');
+            if (input && input.value.trim()) {
+                askAiQuestion(input.value.trim());
+                input.value = '';
+            }
+        }
+
+        function filterDashboardView(query) {
+            var q = (query || '').trim().toLowerCase();
+            document.querySelectorAll('#agents-grid > article').forEach(function (card) {
+                var txt = (card.textContent || '').toLowerCase();
+                card.classList.toggle('hidden', Boolean(q) && txt.indexOf(q) === -1);
+            });
+            document.querySelectorAll('#recent-activities-list > li').forEach(function (item) {
+                var txt = (item.textContent || '').toLowerCase();
+                item.classList.toggle('hidden', Boolean(q) && txt.indexOf(q) === -1);
+            });
+        }
+
+        function toggleNotifications(force) {
+            var pop = document.getElementById('notifications-popover');
+            if (!pop) return;
+            var shouldOpen = typeof force === 'boolean' ? force : pop.classList.contains('hidden');
+            pop.classList.toggle('hidden', !shouldOpen);
+            if (shouldOpen && nexusState.liveConnected && getStoredToken()) {
+                refreshNotifications();
+            }
+        }
+
+        async function refreshNotifications() {
+            var list = document.getElementById('notifications-list');
+            var dot = document.getElementById('notifications-dot');
+            if (!list) return;
+            try {
+                var res = await window.nexusApi.request('/notifications?limit=10');
+                var items = (res && res.items) || [];
+                if (dot) dot.classList.toggle('hidden', (res && res.unread_count === 0));
+                if (!items.length) {
+                    list.innerHTML = '<li class="p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant">No operator notifications.</li>';
+                    return;
+                }
+                list.innerHTML = items.map(function (n) {
+                    var cls = n.severity === 'high' || n.severity === 'critical'
+                        ? 'bg-status-error-tint text-on-status-error-tint'
+                        : 'bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface';
+                    return '<li class="p-2 rounded ' + cls + '"><div class="font-title text-label-sm">' + escapeHtml(n.title) + '</div><div>' + escapeHtml(n.message) + '</div></li>';
+                }).join('');
+            } catch (_err) { /* ignore when unauthorized or offline */ }
+        }
+
+        function pipelineStageStyle(status) {
+            var s = (status || 'pending').toLowerCase();
+            if (s === 'completed') return { box: 'border-status-success bg-status-success-tint text-on-status-success-tint', icon: 'check_circle', line: '#059669', dashed: false };
+            if (s === 'running') return { box: 'border-brand-sky bg-light-secondary-container text-light-on-secondary-container glow-blue', icon: 'sync', line: '#0EA5E9', dashed: false };
+            if (s === 'failed') return { box: 'border-status-error bg-status-error-tint text-on-status-error-tint glow-red', icon: 'error', line: '#DC2626', dashed: true };
+            if (s === 'waiting_approval' || s === 'paused') return { box: 'border-status-warning bg-status-warning-tint text-on-status-warning-tint', icon: 'hourglass_top', line: '#D97706', dashed: true };
+            if (s === 'blocked') return { box: 'border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant', icon: 'block', line: '#94A3B8', dashed: true };
+            return { box: 'border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant', icon: 'pause_circle', line: '#94A3B8', dashed: true };
+        }
+
+        function renderPipelineTrack(stages) {
+            var track = document.getElementById('pipeline-track');
+            if (!track || !Array.isArray(stages) || !stages.length) return;
+            var html = [];
+            stages.forEach(function (stage, idx) {
+                var st = pipelineStageStyle(stage.status);
+                var shortName = (stage.name || stage.stage_key || '').replace(/ Agent$/i, '');
+                html.push(
+                    '<div class="flex flex-col items-center gap-1.5 px-2.5 py-2 rounded border ' + st.box + ' w-24 shrink-0" title="' + escapeHtml(stage.status_summary || stage.status) + '">' +
+                    '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">' + st.icon + '</span>' +
+                    '<span data-design-text-token="label-sm" class="font-label text-label-sm text-center">' + escapeHtml(shortName) + '</span>' +
+                    '</div>'
+                );
+                if (idx < stages.length - 1) {
+                    html.push(
+                        '<svg width="26" height="12" class="shrink-0">' +
+                        '<line x1="0" y1="6" x2="26" y2="6" stroke="' + st.line + '" stroke-width="2" ' +
+                        (st.dashed ? 'stroke-dasharray="3 3"' : 'class="animate-particle-line"') + '></line></svg>'
+                    );
+                }
+            });
+            track.innerHTML = html.join('');
+        }
+
+        function renderAgentsGrid(items) {
+            var grid = document.getElementById('agents-grid');
+            if (!grid) return;
+            if (!items || !items.length) {
+                grid.innerHTML = '<div class="col-span-full p-6 rounded border border-light-outline-variant dark:border-dark-outline-variant text-center text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">No agents registered yet.</div>';
+                return;
+            }
+            var iconBySlug = {
+                requirement_analysis: 'description',
+                project_planning: 'event_note',
+                architecture_design: 'architecture',
+                ui_ux_design: 'palette',
+                coding: 'code',
+                code_review: 'rate_review',
+                testing: 'science',
+                security: 'shield',
+                deployment: 'rocket_launch',
+                monitoring: 'monitoring'
+            };
+            grid.innerHTML = items.map(function (a) {
+                var st = (a.status || 'idle').toLowerCase();
+                var pill = 'bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant';
+                var barColor = 'bg-light-outline';
+                var cardBorder = 'border-light-outline-variant dark:border-dark-outline-variant';
+                var label = st.replace(/_/g, ' ');
+                if (st === 'completed') { pill = 'bg-status-success-tint text-on-status-success-tint'; barColor = 'bg-status-success'; label = 'Completed'; }
+                else if (st === 'running') { pill = 'bg-light-secondary-container text-light-on-secondary-container'; barColor = 'bg-brand-sky'; label = 'Running'; }
+                else if (st === 'failed' || st === 'error') { pill = 'bg-status-error-tint text-on-status-error-tint'; barColor = 'bg-status-error'; cardBorder = 'border-status-error glow-red'; label = 'Error'; }
+                else if (st === 'waiting_approval' || st === 'paused') { pill = 'bg-status-warning-tint text-on-status-warning-tint'; barColor = 'bg-status-warning'; label = 'Waiting'; }
+                else if (st === 'blocked') { pill = 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant'; barColor = 'bg-light-outline'; label = 'Blocked'; }
+                else { label = 'Idle'; }
+                var slugKey = (a.slug || '').replace(/-/g, '_');
+                var icon = iconBySlug[slugKey] || 'smart_toy';
+                var taskText = (a.current_task && typeof a.current_task === 'object')
+                    ? (a.current_task.title || a.role || 'Standby')
+                    : (a.current_task || a.role || 'Standby');
+                var progress = Math.max(0, Math.min(100, Number(a.task_progress || 0)));
+                return (
+                    '<article class="h-full bg-light-surface dark:bg-dark-surface border ' + cardBorder + ' rounded-md p-4 shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col justify-between gap-gutter-sm">' +
+                    '<div class="flex flex-col gap-1.5">' +
+                    '<div class="flex items-center justify-between gap-2">' +
+                    '<span class="material-symbols-outlined text-[18px] text-brand-indigo shrink-0" aria-hidden="true">' + icon + '</span>' +
+                    '<span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full ' + pill + ' shrink-0">' + escapeHtml(label) + '</span>' +
+                    '</div>' +
+                    '<h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + escapeHtml(a.name) + '</h3>' +
+                    '</div>' +
+                    '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + escapeHtml(taskText) + '</p>' +
+                    '<div class="flex flex-col gap-1">' +
+                    '<div class="flex items-center justify-between">' +
+                    '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">' + progress + '%</span>' +
+                    '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">' + formatDuration(a.execution_duration_ms) + '</span>' +
+                    '</div>' +
+                    '<div class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">' +
+                    '<div class="agent-bar h-full ' + barColor + ' rounded-full transition-all duration-700" style="width: ' + progress + '%;"></div>' +
+                    '</div></div></article>'
+                );
+            }).join('');
+        }
+
+        function renderFailureSection(failure) {
+            var panel = document.getElementById('failure-panel');
+            var subtitle = document.getElementById('failure-subtitle');
+            var sevBadge = document.getElementById('failure-severity-badge');
+            var errMsg = document.getElementById('failure-error-msg');
+            var impactSummary = document.getElementById('failure-impact-summary');
+            var impactList = document.getElementById('failure-impact-list');
+            var recSummary = document.getElementById('recovery-summary');
+            var recSteps = document.getElementById('recovery-steps-list');
+
+            if (!failure) {
+                if (panel) { panel.classList.remove('border-status-error', 'glow-red'); panel.classList.add('border-status-success'); }
+                if (subtitle) { subtitle.textContent = 'All Workflow Stages Healthy'; subtitle.classList.remove('text-status-error'); subtitle.classList.add('text-status-success'); }
+                if (sevBadge) sevBadge.textContent = 'Healthy';
+                if (errMsg) errMsg.textContent = 'No active failures detected for this project.';
+                if (impactSummary) impactSummary.textContent = '0 downstream agents blocked.';
+                if (impactList) impactList.innerHTML = '<div class="col-span-full p-3 rounded bg-status-success-tint text-on-status-success-tint font-body text-body-sm">All dependency gates clear.</div>';
+                if (recSummary) recSummary.textContent = 'No recovery actions required. Agents are operating within SLA thresholds.';
+                if (recSteps) recSteps.innerHTML = '';
+                return;
+            }
+            if (panel) { panel.classList.add('border-status-error', 'glow-red'); panel.classList.remove('border-status-success'); }
+            if (subtitle) { subtitle.textContent = (failure.agent_name || 'Agent') + ' • ' + (failure.error_code || 'Failure Detected'); subtitle.classList.add('text-status-error'); subtitle.classList.remove('text-status-success'); }
+            if (sevBadge) sevBadge.textContent = ((failure.severity || 'high').replace(/^\w/, function (c) { return c.toUpperCase(); })) + ' Severity';
+            if (errMsg) errMsg.textContent = 'Error: ' + (failure.error_message || 'Execution failed');
+            var impacted = Array.isArray(failure.impacted_agents) ? failure.impacted_agents : [];
+            if (impactSummary) impactSummary.textContent = impacted.length + ' downstream agents affected';
+            if (impactList) {
+                impactList.innerHTML = impacted.length ? impacted.map(function (item) {
+                    var label = typeof item === 'string' ? item : (item.stage_name || item.agent_name || item.stage_key || 'Downstream Stage');
+                    var statusText = typeof item === 'string' ? 'Blocked' : (item.impact_type === 'direct' ? 'Blocked (Direct)' : (item.status || 'Blocked'));
+                    var badgeCls = statusText.indexOf('Direct') !== -1
+                        ? 'bg-status-error-tint text-on-status-error-tint'
+                        : 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant';
+                    return '<div class="p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-2">' +
+                        '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">' + escapeHtml(label) + '</span>' +
+                        '<span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full ' + badgeCls + ' shrink-0 whitespace-nowrap">' + escapeHtml(statusText) + '</span>' +
+                        '</div>';
+                }).join('') : '<div class="col-span-full p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low font-body text-body-sm">No downstream blockers recorded.</div>';
+            }
+            if (recSummary) recSummary.textContent = failure.root_cause || (failure.agent_name + ' requires operator inspection and recovery approval.');
+            var steps = Array.isArray(failure.recovery_steps) ? failure.recovery_steps : [];
+            if (recSteps) {
+                recSteps.innerHTML = steps.map(function (stepText, idx) {
+                    return '<li class="flex items-center gap-2.5 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">' +
+                        '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm w-5 h-5 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">' + (idx + 1) + '</span>' +
+                        '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">' + escapeHtml(stepText) + '</span>' +
+                        '</li>';
+                }).join('');
+            }
+        }
+
+        function renderActivities(events) {
+            var list = document.getElementById('recent-activities-list');
+            if (!list) return;
+            if (!events || !events.length) {
+                list.innerHTML = '<li class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Waiting for agent lifecycle telemetry...</li>';
+                return;
+            }
+            list.innerHTML = events.map(function (ev) {
+                var dot = 'bg-brand-sky';
+                var textCls = 'text-light-on-surface dark:text-dark-on-surface';
+                var sev = (ev.severity || '').toLowerCase();
+                if (sev === 'error' || sev === 'high' || (ev.event_type || '').indexOf('failed') !== -1) {
+                    dot = 'bg-status-error';
+                    textCls = 'text-status-error';
+                } else if ((ev.event_type || '').indexOf('completed') !== -1) {
+                    dot = 'bg-status-success';
+                } else if ((ev.event_type || '').indexOf('recovery') !== -1 || (ev.event_type || '').indexOf('approval') !== -1) {
+                    dot = 'bg-brand-purple';
+                }
+                return '<li class="relative flex items-center justify-between gap-2">' +
+                    '<span class="absolute -left-[25px] w-2.5 h-2.5 rounded-full ' + dot + '"></span>' +
+                    '<span data-design-text-token="body-sm" class="font-body text-body-sm ' + textCls + '">' + escapeHtml(ev.message || ev.event_type) + '</span>' +
+                    '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">' + formatUtcShort(ev.occurred_at) + '</span>' +
+                    '</li>';
+            }).join('');
+        }
+
+        function renderApprovals(approvals, pendingCount) {
+            var badge = document.getElementById('pending-approvals-badge');
+            var sideCount = document.getElementById('sidebar-approval-count');
+            var list = document.getElementById('pending-approvals-list');
+            var count = Number(pendingCount != null ? pendingCount : (approvals ? approvals.length : 0));
+            if (badge) badge.textContent = count + ' pending';
+            if (sideCount) sideCount.textContent = String(count);
+            if (!list) return;
+            if (!approvals || !approvals.length) {
+                list.innerHTML = '<div class="p-4 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No pending human approvals.</div>';
+                return;
+            }
+            list.innerHTML = approvals.map(function (ap) {
+                var stageLabel = (ap.stage_key || ap.action_type || 'Governance').replace(/_/g, ' ');
+                var safeTitle = escapeHtml(ap.title);
+                var safeStage = escapeHtml(stageLabel);
+                return '<div class="p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-2">' +
+                    '<div class="flex items-center justify-between gap-2">' +
+                    '<span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + safeTitle + '</span>' +
+                    '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + safeStage + '</span>' +
+                    '</div>' +
+                    '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + escapeHtml(ap.description) + '</p>' +
+                    '<div class="flex items-center gap-gutter-sm">' +
+                    '<button type="button" data-approval-id="' + escapeHtml(ap.id) + '" data-approval-title="' + safeTitle + '" data-approval-stage="' + safeStage + '" data-approval-mode="approve" onclick="openApprovalModal(this.dataset.approvalTitle, this.dataset.approvalStage, \'approve\', this.dataset.approvalId)" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90"><span data-design-text-token="label-sm" class="font-label text-label-sm">Approve</span></button>' +
+                    '<button type="button" data-approval-id="' + escapeHtml(ap.id) + '" data-approval-title="' + safeTitle + '" data-approval-stage="' + safeStage + '" data-approval-mode="reject" onclick="openApprovalModal(this.dataset.approvalTitle, this.dataset.approvalStage, \'reject\', this.dataset.approvalId)" class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Reject</span></button>' +
+                    '</div></div>';
+            }).join('');
+        }
+
+        async function loadLiveControlTower(projectKey) {
+            setDataSourceState('Syncing...');
+            try {
+                var key = projectKey || nexusState.projectKey || 'fintech';
+                var [projects, overview, monitoring] = await Promise.all([
+                    window.nexusApi.request('/projects'),
+                    window.nexusApi.request('/dashboard/overview?project_key=' + encodeURIComponent(key)),
+                    window.nexusApi.request('/monitoring/agents')
+                ]);
+                nexusState.liveConnected = true;
+                nexusState.overview = overview;
+                nexusState.monitoringAgents = (monitoring && monitoring.items) || [];
+
+                var selector = document.getElementById('project-selector');
+                if (selector && Array.isArray(projects) && projects.length) {
+                    selector.innerHTML = projects.map(function (p) {
+                        var selected = p.project_key === overview.project_key ? ' selected' : '';
+                        return '<option value="' + escapeHtml(p.project_key) + '"' + selected + '>' + escapeHtml(p.project_name) + '</option>';
+                    }).join('');
+                    nexusState.projectKey = overview.project_key;
+                }
+
+                var kpis = overview.kpis || {};
+                var elProj = document.getElementById('kpi-projects');
+                var elWf = document.getElementById('kpi-workflows');
+                var elAg = document.getElementById('kpi-agents');
+                var elFail = document.getElementById('kpi-failures');
+                var sideFail = document.getElementById('sidebar-failure-badge');
+                var failBadge = document.getElementById('kpi-failures-badge');
+                var failDesc = document.getElementById('kpi-failures-desc');
+
+                if (elProj) elProj.textContent = String(kpis.total_client_projects != null ? kpis.total_client_projects : 0);
+                if (elWf) elWf.textContent = String(kpis.active_workflows != null ? kpis.active_workflows : 0);
+                if (elAg) elAg.textContent = String(kpis.total_ai_agents != null ? kpis.total_ai_agents : 0);
+                var failCount = Number(kpis.active_failures || 0);
+                if (elFail) elFail.textContent = String(failCount);
+                if (sideFail) sideFail.textContent = String(failCount);
+                if (failBadge) failBadge.textContent = failCount > 0 ? 'P1 Alert' : 'Healthy';
+                if (failDesc) {
+                    failDesc.textContent = overview.active_failure
+                        ? ((overview.active_failure.agent_name || 'Agent') + ' • ' + ((overview.active_failure.impacted_agents || []).length) + ' downstream impacted')
+                        : 'No active workflow failures';
+                }
+
+                var wfSub = document.getElementById('workflow-subtitle');
+                if (wfSub && overview.active_workflow) {
+                    wfSub.textContent = 'End-to-end 10-agent orchestration for ' + overview.project_name + ' • ' + overview.active_workflow.progress_percent + '% complete (Live API)';
+                }
+                if (overview.active_workflow && overview.active_workflow.stages) {
+                    renderPipelineTrack(overview.active_workflow.stages);
+                }
+
+                renderAgentsGrid(nexusState.monitoringAgents);
+                renderFailureSection(overview.active_failure);
+                renderActivities(overview.recent_activities);
+                renderApprovals(overview.pending_approvals, kpis.pending_approvals);
+
+                var recoverBtn = document.querySelector('#failure-analysis button[onclick*="openApprovalModal"]');
+                if (recoverBtn) {
+                    recoverBtn.setAttribute('onclick', 'openRequestRecoveryApprovalModal()');
+                }
+                setDataSourceState('Live API');
+            } catch (err) {
+                setDataSourceState('Demo Data');
+                if (err && err.status) {
+                    showApiBanner('Backend API returned ' + err.status + ': ' + err.message);
+                }
+            }
+        }
+
+        async function loadFailureModalDetails() {
+            var f = nexusState.overview && nexusState.overview.active_failure;
+            var titleEl = document.getElementById('failure-modal-title');
+            var traceEl = document.getElementById('failure-modal-trace');
+            if (!f) {
+                if (titleEl) titleEl.textContent = 'No Active Failures';
+                if (traceEl) traceEl.textContent = 'All workflow stages for this project are clear.';
+                return;
+            }
+            if (titleEl) titleEl.textContent = (f.agent_name || 'Agent') + ' — Failure Telemetry';
+            if (traceEl) traceEl.textContent = 'Loading impact analysis...';
+            try {
+                var impact = await window.nexusApi.request('/failures/' + f.id + '/impact');
+                var direct = (impact.direct_impacted_stages || []).join(', ') || 'None';
+                var safe = (impact.safe_to_continue_stages || []).join(', ') || 'None';
+                if (traceEl) {
+                    traceEl.textContent = (f.stack_trace || f.error_message) +
+                        '\nDirect Impact: ' + direct +
+                        '\nSafe Parallel Branches: ' + safe +
+                        '\nAnalysis: ' + (impact.explanation || '');
+                }
+            } catch (_err) {
+                if (traceEl) traceEl.textContent = f.stack_trace || f.error_message || 'Failure telemetry unavailable.';
+            }
+        }
+
+        async function loadWorkflowModalDetails() {
+            var wf = nexusState.overview && nexusState.overview.active_workflow;
+            var descEl = document.getElementById('workflow-modal-desc');
+            var dagEl = document.getElementById('workflow-modal-dag');
+            if (!wf) return;
+            if (descEl) descEl.textContent = wf.name + ' (' + wf.status + ' • ' + wf.progress_percent + '%) — fetching DAG topology...';
+            try {
+                var dag = await window.nexusApi.request('/workflows/' + wf.id + '/dependency-graph');
+                if (descEl) {
+                    descEl.textContent = wf.name + ' • Acyclic DAG: ' + (dag.is_acyclic ? 'Yes' : 'No') +
+                        ' • Critical path: ' + ((dag.critical_path || []).join(' -> ') || 'N/A');
+                }
+                if (dagEl) {
+                    dagEl.innerHTML = (dag.nodes || []).map(function (n) {
+                        return '<div class="p-2 rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">' +
+                            '<span>' + escapeHtml(n.stage_order + '. ' + (n.stage_name || n.name || n.stage_key || '')) + '</span>' +
+                            '<span class="font-mono text-mono-sm">' + escapeHtml(n.status + ' (' + n.progress_percent + '%)') + '</span>' +
+                            '</div>';
+                    }).join('');
+                }
+            } catch (_err) {
+                if (descEl) descEl.textContent = wf.name + ' — ' + wf.progress_percent + '% complete.';
+            }
+        }
+
+        async function openCostModal() {
+            openModal('cost-modal');
+            var summaryEl = document.getElementById('cost-modal-summary');
+            var agentsEl = document.getElementById('cost-modal-agents');
+            var badgeEl = document.getElementById('cost-source-badge');
+            if (summaryEl) summaryEl.innerHTML = '<div class="col-span-full text-body-sm font-body">Loading cost metrics...</div>';
+            if (agentsEl) agentsEl.innerHTML = '';
+
+            if (!nexusState.liveConnected) {
+                if (badgeEl) badgeEl.textContent = 'Demo Fallback';
+                if (summaryEl) {
+                    summaryEl.innerHTML =
+                        '<div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low"><div class="text-label-sm font-label">Total Cost</div><div class="text-headline-md font-headline">$1.08 (Demo)</div></div>' +
+                        '<div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low"><div class="text-label-sm font-label">Total Tokens</div><div class="text-headline-md font-headline">148,200</div></div>' +
+                        '<div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low"><div class="text-label-sm font-label">Top Spender</div><div class="text-title-md font-title">Coding Agent</div></div>';
+                }
+                if (agentsEl) agentsEl.innerHTML = '<div class="text-body-sm font-body">Connect the FastAPI backend to inspect live per-agent simulated/reported pricing provenance.</div>';
+                return;
+            }
+            try {
+                var [summary, byAgent] = await Promise.all([
+                    window.nexusApi.request('/costs/summary'),
+                    window.nexusApi.request('/costs/agents')
+                ]);
+                if (badgeEl) badgeEl.textContent = 'Simulated: $' + summary.simulated_cost_usd + ' | Reported: $' + summary.reported_cost_usd;
+                if (summaryEl) {
+                    summaryEl.innerHTML =
+                        '<div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low"><div class="text-label-sm font-label">Total Cost (USD)</div><div class="text-headline-md font-headline tabular-nums">$' + escapeHtml(summary.total_cost_usd) + '</div></div>' +
+                        '<div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low"><div class="text-label-sm font-label">Total Tokens</div><div class="text-headline-md font-headline tabular-nums">' + Number(summary.total_tokens || 0).toLocaleString() + '</div></div>' +
+                        '<div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low"><div class="text-label-sm font-label">Highest Spend Agent</div><div class="text-title-md font-title">' + escapeHtml((summary.highest_cost_agent && summary.highest_cost_agent.agent_name) || summary.highest_cost_agent_name || 'N/A') + '</div></div>';
+                }
+                var rows = (byAgent && byAgent.items) || [];
+                if (agentsEl) {
+                    agentsEl.innerHTML = rows.length ? rows.map(function (r) {
+                        return '<div class="flex items-center justify-between gap-2 text-body-sm font-body border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 pb-1.5">' +
+                            '<span>' + escapeHtml(r.agent_name) + ' (' + Number(r.total_tokens || 0).toLocaleString() + ' tok)</span>' +
+                            '<span class="font-mono text-mono-sm tabular-nums">$' + escapeHtml(r.total_cost_usd) + ' (' + r.share_percent + '%)</span>' +
+                            '</div>';
+                    }).join('') : '<div class="text-body-sm font-body">No cost records logged yet.</div>';
+                }
+            } catch (err) {
+                if (agentsEl) agentsEl.innerHTML = '<div class="text-body-sm font-body text-status-error">Failed to load cost analytics: ' + escapeHtml(err.message) + '</div>';
+            }
+        }
+
+        async function openSettingsModal() {
+            openModal('settings-modal');
+            var body = document.getElementById('settings-modal-body');
+            var apiInput = document.getElementById('settings-api-base-input');
+            if (apiInput) apiInput.value = window.nexusApi.getBaseUrl();
+            if (!nexusState.liveConnected) {
+                if (body) body.innerHTML = '<div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">Backend offline (Demo Mode). Start FastAPI and click Apply to connect.</div>';
+                return;
+            }
+            if (body) body.innerHTML = '<div>Loading runtime configuration...</div>';
+            try {
+                var s = await window.nexusApi.request('/settings');
+                if (body) {
+                    body.innerHTML = [
+                        ['Service', s.service + ' v' + s.version],
+                        ['Environment', s.environment],
+                        ['Demo Mode Seeded', String(s.demo_mode)],
+                        ['Supported Frameworks', (s.supported_frameworks || []).join(', ')],
+                        ['Human Approval Gate', s.human_approval_enforced ? 'Enforced' : 'Optional'],
+                        ['Rate Limiting', s.rate_limit_enabled ? 'Enabled' : 'Disabled'],
+                        ['Heartbeat Stale Threshold', s.heartbeat_stale_seconds + 's'],
+                        ['Task Timeout Threshold', s.task_timeout_seconds + 's']
+                    ].map(function (pair) {
+                        return '<div class="flex items-center justify-between gap-2 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">' +
+                            '<span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + escapeHtml(pair[0]) + '</span>' +
+                            '<span class="font-mono text-mono-sm">' + escapeHtml(pair[1]) + '</span></div>';
+                    }).join('');
+                }
+            } catch (err) {
+                if (body) body.innerHTML = '<div class="text-status-error">Unable to load settings: ' + escapeHtml(err.message) + '</div>';
+            }
+        }
+
+        function saveApiBaseSetting() {
+            var apiInput = document.getElementById('settings-api-base-input');
+            var val = apiInput ? apiInput.value.trim() : '';
+            try {
+                if (val) window.localStorage.setItem('nexus_api_base', val);
+                else window.localStorage.removeItem('nexus_api_base');
+            } catch (_e) { /* ignore */ }
+            window.nexusApi.checkBackendHealth();
+        }
+
+        async function registerOperator() {
+            var u = (document.getElementById('auth-username').value || '').trim();
+            var p = document.getElementById('auth-password').value || '';
+            var r = document.getElementById('auth-role').value || 'delivery_lead';
+            var fb = document.getElementById('auth-modal-feedback');
+            if (fb) { fb.classList.add('hidden'); fb.textContent = ''; }
+            try {
+                await window.nexusApi.request('/auth/register', {
+                    method: 'POST',
+                    body: { username: u, email: u + '@nexus.local', full_name: u, password: p, role: r }
+                });
+                await loginOperator();
+            } catch (err) {
+                if (fb) { fb.textContent = err.message || 'Registration failed.'; fb.classList.remove('hidden'); }
+            }
+        }
+
+        async function loginOperator() {
+            var u = (document.getElementById('auth-username').value || '').trim();
+            var p = document.getElementById('auth-password').value || '';
+            var fb = document.getElementById('auth-modal-feedback');
+            if (fb) { fb.classList.add('hidden'); fb.textContent = ''; }
+            try {
+                var tok = await window.nexusApi.request('/auth/login', {
+                    method: 'POST',
+                    body: { username: u, password: p }
+                });
+                setStoredSession(tok.access_token, tok.user);
+                closeModal('auth-modal');
+                refreshNotifications();
+            } catch (err) {
+                if (fb) { fb.textContent = err.message || 'Login failed.'; fb.classList.remove('hidden'); }
+            }
+        }
+
+        function logoutOperator() {
+            setStoredSession('', null);
+            closeModal('auth-modal');
+        }
+
+        document.addEventListener('keydown', function (ev) {
+            if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+                ev.preventDefault();
+                var search = document.getElementById('global-search');
+                if (search) search.focus();
+            }
+        });
+
+        // Animate KPI count-up on load (offline aesthetic before live hydration)
+        document.querySelectorAll('.kpi-counter').forEach(function (el) {
+            var target = parseInt(el.getAttribute('data-target'), 10);
+            if (!isNaN(target) && target > 1) {
+                var current = 0;
+                var step = Math.max(1, Math.ceil(target / 18));
+                var timer = setInterval(function () {
+                    current += step;
+                    if (current >= target) {
+                        if (!nexusState.liveConnected) el.textContent = target;
+                        clearInterval(timer);
+                    } else if (!nexusState.liveConnected) {
+                        el.textContent = current;
+                    }
+                }, 25);
+            }
+        });
+
+        // NEXUS API & WebSocket Integration Layer (preserves demo mode when backend is offline)
+        (function initNexusApiFoundation() {
+            function readMeta(name) {
+                var el = document.querySelector('meta[name="' + name + '"]');
+                return el ? (el.getAttribute('content') || '').trim() : '';
+            }
+
+            function resolveApiBase() {
+                var params = new URLSearchParams(window.location.search || '');
+                var fromQuery = (params.get('apiBase') || '').trim();
+                var fromWindow = (window.NEXUS_API_BASE || '').trim();
+                var fromMeta = readMeta('nexus-api-base');
+                var fromStorage = '';
+                try {
+                    fromStorage = (window.localStorage.getItem('nexus_api_base') || '').trim();
+                } catch (_err) {
+                    fromStorage = '';
+                }
+                var chosen = fromQuery || fromWindow || fromMeta || fromStorage;
+                if (chosen) return chosen.replace(/\/+$/, '');
+
+                if (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '8000')) {
+                    return 'http://127.0.0.1:8000/api/v1';
+                }
+                return (window.location.origin || 'http://127.0.0.1:8000').replace(/\/+$/, '') + '/api/v1';
+            }
+
+            function resolveWsUrl(path) {
+                var explicitWs = (window.NEXUS_WS_BASE || readMeta('nexus-ws-base') || '').trim().replace(/\/+$/, '');
+                var base = explicitWs || resolveApiBase().replace(/^http(s?):/i, 'ws$1:') + '/ws';
+                var cleanPath = (path || '').replace(/^\/+/, '');
+                return cleanPath ? base + '/' + cleanPath : base;
+            }
+
+            async function request(path, options) {
+                var base = resolveApiBase();
+                var cleanPath = (path || '').startsWith('/') ? path : '/' + (path || '');
+                var opts = Object.assign({ method: 'GET', headers: {} }, options || {});
+                var token = getStoredToken();
+                opts.headers = Object.assign(
+                    token ? { 'Accept': 'application/json', 'Authorization': 'Bearer ' + token } : { 'Accept': 'application/json' },
+                    opts.headers
+                );
+                if (opts.body && typeof opts.body !== 'string' && !opts.headers['Content-Type']) {
+                    opts.headers['Content-Type'] = 'application/json';
+                    opts.body = JSON.stringify(opts.body);
+                }
+
+                var response = await fetch(base + cleanPath, opts);
+                var data = null;
+                try {
+                    data = await response.json();
+                } catch (_err) {
+                    data = null;
+                }
+                if (!response.ok) {
+                    var errMessage = (data && data.error && data.error.message) || ('HTTP ' + response.status);
+                    var err = new Error(errMessage);
+                    err.status = response.status;
+                    err.payload = data;
+                    err.requestId = response.headers.get('X-Request-ID') || (data && data.request_id) || null;
+                    throw err;
+                }
+                return data;
+            }
+
+            function connectWebSocket(path, handlers) {
+                var ws = new WebSocket(resolveWsUrl(path));
+                var cb = handlers || {};
+                if (typeof cb.onOpen === 'function') ws.addEventListener('open', cb.onOpen);
+                if (typeof cb.onClose === 'function') ws.addEventListener('close', cb.onClose);
+                if (typeof cb.onError === 'function') ws.addEventListener('error', cb.onError);
+                if (typeof cb.onMessage === 'function') {
+                    ws.addEventListener('message', function (event) {
+                        try {
+                            cb.onMessage(JSON.parse(event.data), event);
+                        } catch (_err) {
+                            cb.onMessage(event.data, event);
+                        }
+                    });
+                }
+                return ws;
+            }
+
+            function subscribeDashboardStream() {
+                if (!nexusState.liveConnected || typeof WebSocket === 'undefined') return;
+                if (nexusState.wsConnection && nexusState.wsConnection.readyState <= 1) return;
+                try {
+                    nexusState.wsConnection = connectWebSocket('dashboard', {
+                        onOpen: function () { nexusState.wsReconnectAttempt = 0; },
+                        onMessage: function (msg) {
+                            var evType = msg && (msg.event_type || msg.event);
+                            if (evType && evType !== 'connection.ack' && evType !== 'pong') {
+                                loadLiveControlTower(nexusState.projectKey);
+                                if (getStoredToken()) refreshNotifications();
+                            }
+                        },
+                        onClose: function () {
+                            nexusState.wsConnection = null;
+                            if (nexusState.liveConnected && nexusState.wsReconnectAttempt < 4) {
+                                nexusState.wsReconnectAttempt += 1;
+                                setTimeout(subscribeDashboardStream, 2000 * nexusState.wsReconnectAttempt);
+                            }
+                        }
+                    });
+                } catch (_err) { /* ignore websocket construction failure */ }
+            }
+
+            async function checkBackendHealth() {
+                var statusEl = document.getElementById('sidebar-backend-status');
+                var modeEl = document.getElementById('sidebar-backend-mode');
+                var dotEl = document.getElementById('sidebar-backend-dot');
+                var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 2500) : null;
+                try {
+                    var health = await request('/health', controller ? { signal: controller.signal } : {});
+                    if (statusEl && health && health.status === 'healthy') {
+                        statusEl.textContent = 'FastAPI v' + (health.version || '0.1.0');
+                    }
+                    if (modeEl && health && health.status === 'healthy') {
+                        modeEl.textContent = 'Backend Connected';
+                    }
+                    if (dotEl) {
+                        dotEl.classList.remove('bg-status-warning');
+                        dotEl.classList.add('bg-status-success');
+                    }
+                    await loadLiveControlTower(nexusState.projectKey);
+                    subscribeDashboardStream();
+                    if (getStoredToken()) refreshNotifications();
+                    return health;
+                } catch (_err) {
+                    nexusState.liveConnected = false;
+                    setDataSourceState('Demo Data');
+                    if (statusEl) statusEl.textContent = 'FastAPI Offline (Demo)';
+                    if (modeEl) modeEl.textContent = 'Demo Mode Active';
+                    return null;
+                } finally {
+                    if (timeoutId) clearTimeout(timeoutId);
+                }
+            }
+
+            window.nexusApi = {
+                getBaseUrl: resolveApiBase,
+                getWsUrl: resolveWsUrl,
+                request: request,
+                connectWebSocket: connectWebSocket,
+                checkBackendHealth: checkBackendHealth
+            };
+
+            renderUserProfile();
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', checkBackendHealth);
+            } else {
+                checkBackendHealth();
+            }
+        })();
+    </script>
+
+
+</body>
+
+</html>
